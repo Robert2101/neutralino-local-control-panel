@@ -1,17 +1,86 @@
 <div>
     <div class="panel-header">
         <span class="panel-icon">💻</span>
-        <div>
+        <div style="flex: 1;">
             <h2>Command Runner</h2>
-            <p>Execute safe, allowlisted shell commands and view output</p>
+            <p>Execute safe, allowlisted shell commands</p>
         </div>
+        <button class="btn btn-secondary" id="btn-help-toggle" style="font-size:12px; padding:5px 12px;">? Help</button>
     </div>
 
     <div class="panel-body">
+
+        <!-- Help box (hidden by default) -->
+        <div id="cmd-help-box"
+            style="display:none; margin-bottom:16px; background:var(--bg-surface); border:1px solid var(--border); border-radius:var(--radius-md); padding:16px;">
+            <div style="font-size:12px; font-weight:600; color:var(--text-secondary); margin-bottom:10px;">✅ Allowed
+                Commands</div>
+            <table style="width:100%; font-size:12px; border-collapse:collapse;">
+                <thead>
+                    <tr style="border-bottom:1px solid var(--border);">
+                        <th style="text-align:left; padding:5px 10px; color:var(--text-muted); font-weight:600;">Command
+                        </th>
+                        <th style="text-align:left; padding:5px 10px; color:var(--text-muted); font-weight:600;">
+                            Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="padding:5px 10px; font-family:var(--font-mono); color:var(--accent);">pwd</td>
+                        <td style="padding:5px 10px; color:var(--text-secondary);">Print working directory</td>
+                    </tr>
+                    <tr>
+                        <td style="padding:5px 10px; font-family:var(--font-mono); color:var(--accent);">whoami</td>
+                        <td style="padding:5px 10px; color:var(--text-secondary);">Current logged-in user</td>
+                    </tr>
+                    <tr>
+                        <td style="padding:5px 10px; font-family:var(--font-mono); color:var(--accent);">date</td>
+                        <td style="padding:5px 10px; color:var(--text-secondary);">Current system date and time</td>
+                    </tr>
+                    <tr>
+                        <td style="padding:5px 10px; font-family:var(--font-mono); color:var(--accent);">uptime</td>
+                        <td style="padding:5px 10px; color:var(--text-secondary);">System uptime</td>
+                    </tr>
+                    <tr>
+                        <td style="padding:5px 10px; font-family:var(--font-mono); color:var(--accent);">hostname</td>
+                        <td style="padding:5px 10px; color:var(--text-secondary);">Machine hostname</td>
+                    </tr>
+                    <tr>
+                        <td style="padding:5px 10px; font-family:var(--font-mono); color:var(--accent);">uname [-a]</td>
+                        <td style="padding:5px 10px; color:var(--text-secondary);">System information</td>
+                    </tr>
+                    <tr>
+                        <td style="padding:5px 10px; font-family:var(--font-mono); color:var(--accent);">df [-h]</td>
+                        <td style="padding:5px 10px; color:var(--text-secondary);">Disk usage</td>
+                    </tr>
+                    <tr>
+                        <td style="padding:5px 10px; font-family:var(--font-mono); color:var(--accent);">ls [path]</td>
+                        <td style="padding:5px 10px; color:var(--text-secondary);">List directory contents</td>
+                    </tr>
+                    <tr>
+                        <td style="padding:5px 10px; font-family:var(--font-mono); color:var(--accent);">echo [text]
+                        </td>
+                        <td style="padding:5px 10px; color:var(--text-secondary);">Print text (safe chars only)</td>
+                    </tr>
+                    <tr>
+                        <td style="padding:5px 10px; font-family:var(--font-mono); color:var(--accent);">env</td>
+                        <td style="padding:5px 10px; color:var(--text-secondary);">Environment vars (sensitive masked)
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <div style="margin-top:10px; font-size:11px; color:var(--text-muted);">
+                💡 Use ↑ / ↓ arrow keys to cycle through command history. Press Enter to run.
+            </div>
+        </div>
+
         <!-- Input row -->
-        <div style="display: flex; gap: 10px; margin-bottom: 16px;">
-            <input type="text" id="cmd-input" placeholder="e.g. ls -la, pwd, date, whoami …" disabled style="
-          flex: 1;
+        <div style="display:flex; gap:8px; margin-bottom:12px;">
+            <span
+                style="font-family:var(--font-mono); font-size:14px; color:var(--accent); align-self:center; padding:0 4px;">$</span>
+            <input type="text" id="cmd-input" placeholder="Type a command (e.g. pwd, ls, whoami)…" autocomplete="off"
+                spellcheck="false" style="
+          flex:1;
           background: var(--bg-surface);
           border: 1px solid var(--border);
           border-radius: var(--radius-sm);
@@ -19,19 +88,22 @@
           color: var(--text-primary);
           font-family: var(--font-mono);
           font-size: 13px;
-        " />
-            <button class="btn btn-primary" id="btn-run-cmd" disabled>▶ Run</button>
+          outline: none;
+          transition: border-color var(--transition);
+        " onfocus="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor='var(--border)'" />
+            <button class="btn btn-primary" id="btn-run-cmd">▶ Run</button>
+            <button class="btn btn-secondary" id="btn-clear-cmd">🗑 Clear</button>
         </div>
 
-        <!-- Allowlist hint -->
+        <!-- Safety warning -->
         <div
-            style="margin-bottom: 16px; padding: 10px 14px; background: var(--bg-surface); border: 1px solid var(--border); border-left: 3px solid var(--yellow); border-radius: var(--radius-sm);">
-            <span style="font-size: 12px; color: var(--yellow); font-weight: 600;">⚠ Allowlist Only</span>
-            <span style="font-size: 12px; color: var(--text-muted); margin-left: 8px;">Only pre-approved commands will
-                be executed for safety</span>
+            style="margin-bottom:12px; padding:9px 14px; background:var(--bg-surface); border:1px solid var(--border); border-left:3px solid var(--yellow); border-radius:var(--radius-sm); display:flex; align-items:center; gap:8px;">
+            <span style="font-size:12px; color:var(--yellow); font-weight:600;">⚠ Restricted</span>
+            <span style="font-size:12px; color:var(--text-muted);">Only allowlisted commands · Shell operators blocked ·
+                Env secrets masked · Commands run in $HOME</span>
         </div>
 
-        <!-- Output terminal -->
+        <!-- Terminal output -->
         <div id="cmd-output" style="
         background: #010409;
         border: 1px solid var(--border);
@@ -39,10 +111,12 @@
         padding: 16px;
         font-family: var(--font-mono);
         font-size: 13px;
-        color: #7ee787;
-        min-height: 220px;
-        white-space: pre-wrap;
+        min-height: 260px;
+        max-height: 360px;
         overflow-y: auto;
-      ">$ Command runner ready — Phase 5 will wire up Neutralino.os.execCommand</div>
+      ">
+            <div style="color:var(--text-muted); font-size:12px;">Initialising…</div>
+        </div>
+
     </div>
 </div>
