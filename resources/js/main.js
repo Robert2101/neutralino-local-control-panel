@@ -22,10 +22,18 @@ Neutralino.events.on('ready', async () => {
     console.log('[main] Neutralino ready');
 
     try {
-        // Set the window title (confirms window.* API works)
         await Neutralino.window.setTitle('Local System Control Panel');
     } catch (err) {
         console.warn('[main] Could not set window title:', err);
+    }
+
+    // Design note 4: load persisted settings (with corruption guard + migration)
+    // and apply theme / window prefs before first paint
+    try {
+        await Settings.load();
+        await SettingsPanel.applyAll();
+    } catch (err) {
+        console.warn('[main] Settings load/apply failed:', err);
     }
 
     // Load the dashboard panel on startup

@@ -1,0 +1,143 @@
+<div>
+    <div class="panel-header">
+        <span class="panel-icon">⚙️</span>
+        <div style="flex:1;">
+            <h2>Settings</h2>
+            <p>Appearance, window, and notification preferences</p>
+        </div>
+        <button class="btn btn-secondary" id="btn-reset-settings" style="font-size:12px;">↺ Reset Defaults</button>
+    </div>
+
+    <div class="panel-body" style="display:flex; flex-direction:column; gap:20px;">
+
+        <!-- ── Appearance ────────────────────────────────────── -->
+        <div class="card" style="padding:20px;">
+            <div
+                style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-muted); margin-bottom:14px;">
+                🎨 Appearance</div>
+
+            <div style="display:flex; flex-direction:column; gap:14px;">
+
+                <!-- Accent colour -->
+                <div style="display:flex; align-items:center; justify-content:space-between;">
+                    <div>
+                        <div style="font-size:13px; font-weight:500; color:var(--text-primary);">Accent Colour</div>
+                        <div style="font-size:11px; color:var(--text-muted);">Applied live via CSS variable preset</div>
+                    </div>
+                    <input type="color" id="setting-accent" value="#58a6ff" style="
+            width:40px; height:32px; border:1px solid var(--border);
+            border-radius:var(--radius-sm); background:none; cursor:pointer; padding:2px;" />
+                </div>
+
+                <!-- Theme -->
+                <div style="display:flex; align-items:center; justify-content:space-between;">
+                    <div>
+                        <div style="font-size:13px; font-weight:500; color:var(--text-primary);">Theme</div>
+                        <div style="font-size:11px; color:var(--text-muted);">Background darkness level</div>
+                    </div>
+                    <select id="setting-theme" style="
+            background:var(--bg-elevated); border:1px solid var(--border);
+            border-radius:var(--radius-sm); padding:6px 10px;
+            color:var(--text-secondary); font-size:13px; outline:none;">
+                        <option value="dark">Dark</option>
+                        <option value="darker">Darker</option>
+                    </select>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ── Window ─────────────────────────────────────────── -->
+        <div class="card" style="padding:20px;">
+            <div
+                style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-muted); margin-bottom:14px;">
+                🪟 Window</div>
+
+            <label style="display:flex; align-items:center; justify-content:space-between; cursor:pointer;">
+                <div>
+                    <div style="font-size:13px; font-weight:500; color:var(--text-primary);">Always on Top</div>
+                    <div style="font-size:11px; color:var(--text-muted);">Keeps the panel above all other windows</div>
+                </div>
+                <input type="checkbox" id="setting-ontop"
+                    style="width:16px; height:16px; accent-color:var(--accent); cursor:pointer;" />
+            </label>
+        </div>
+
+        <!-- ── Notifications ──────────────────────────────────── -->
+        <div class="card" style="padding:20px;">
+            <div
+                style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-muted); margin-bottom:14px;">
+                🔔 Notifications</div>
+
+            <div style="display:flex; flex-direction:column; gap:14px;">
+
+                <!-- Enable toggle -->
+                <label style="display:flex; align-items:center; justify-content:space-between; cursor:pointer;">
+                    <div>
+                        <div style="font-size:13px; font-weight:500; color:var(--text-primary);">Enable Notifications
+                        </div>
+                        <div style="font-size:11px; color:var(--text-muted);">OS-native desktop alerts</div>
+                    </div>
+                    <input type="checkbox" id="setting-notifs" checked
+                        style="width:16px; height:16px; accent-color:var(--accent); cursor:pointer;" />
+                </label>
+
+                <!-- CPU threshold -->
+                <div style="display:flex; align-items:center; justify-content:space-between;">
+                    <div>
+                        <div style="font-size:13px; font-weight:500; color:var(--text-primary);">CPU Alert Threshold
+                        </div>
+                        <div style="font-size:11px; color:var(--text-muted);">Alert fires when CPU % exceeds this.
+                            Re-arms after CPU drops below threshold.</div>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:6px;">
+                        <input type="number" id="setting-cpu-alert" min="1" max="100" value="80" style="
+              width:60px; background:var(--bg-elevated); border:1px solid var(--border);
+              border-radius:var(--radius-sm); padding:5px 8px;
+              color:var(--text-primary); font-size:13px; text-align:right; outline:none;" />
+                        <span style="font-size:12px; color:var(--text-muted);">%</span>
+                    </div>
+                </div>
+
+                <!-- Test button -->
+                <div style="display:flex; justify-content:flex-end; padding-top:6px;">
+                    <button class="btn btn-primary" id="btn-test-notif" style="font-size:13px;">
+                        🔔 Send Test Notification
+                    </button>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ── About ──────────────────────────────────────────── -->
+        <div class="card" style="padding:20px;">
+            <div
+                style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-muted); margin-bottom:14px;">
+                ℹ️ About</div>
+
+            <table style="width:100%; font-size:12px; border-collapse:collapse;">
+                <tr>
+                    <td style="padding:5px 0; color:var(--text-muted); width:170px;">Neutralino Version</td>
+                    <td style="padding:5px 0; font-family:var(--font-mono); color:var(--text-secondary);"
+                        id="about-version">—</td>
+                </tr>
+                <tr>
+                    <td style="padding:5px 0; color:var(--text-muted);">Operating System</td>
+                    <td style="padding:5px 0; font-family:var(--font-mono); color:var(--text-secondary);" id="about-os">
+                        —</td>
+                </tr>
+                <tr>
+                    <td style="padding:5px 0; color:var(--text-muted);">App Path</td>
+                    <td style="padding:5px 0; font-family:var(--font-mono); font-size:11px; color:var(--text-secondary); word-break:break-all;"
+                        id="about-path">—</td>
+                </tr>
+                <tr>
+                    <td style="padding:5px 0; color:var(--text-muted);">Settings Version</td>
+                    <td style="padding:5px 0; font-family:var(--font-mono); color:var(--text-secondary);"
+                        id="about-settings-version">—</td>
+                </tr>
+            </table>
+        </div>
+
+    </div>
+</div>

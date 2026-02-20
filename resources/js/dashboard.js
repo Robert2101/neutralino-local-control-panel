@@ -196,6 +196,11 @@ const DashboardPanel = (() => {
             setText('cpu-sub', cpu.sub.substring(0, 60));
             setBar('cpu-bar', cpu.percent);
 
+            // Phase 7: CPU alert integration (suppression-aware — re-arms after normalise)
+            if (typeof SettingsPanel !== 'undefined') {
+                SettingsPanel.onCpuUpdate(cpu.percent);
+            }
+
             // Update RAM card
             setText('ram-val', ram.display);
             setText('ram-sub', ram.sub);
