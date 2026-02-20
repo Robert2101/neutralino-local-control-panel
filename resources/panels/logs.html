@@ -1,49 +1,86 @@
 <div>
     <div class="panel-header">
         <span class="panel-icon">📋</span>
-        <div>
+        <div style="flex:1;">
             <h2>Log Viewer</h2>
-            <p>Read and export the Neutralino application log file</p>
+            <p>Read and export the Neutralino application log</p>
+        </div>
+        <!-- Level badges -->
+        <div style="display:flex; gap:6px; align-items:center;">
+            <span
+                style="font-size:11px; padding:2px 8px; border-radius:10px; background:rgba(121,192,255,0.15); color:#79c0ff; border:1px solid rgba(121,192,255,0.3);">INFO
+                <span id="badge-info">—</span></span>
+            <span
+                style="font-size:11px; padding:2px 8px; border-radius:10px; background:rgba(227,179,65,0.15);  color:#e3b341; border:1px solid rgba(227,179,65,0.3);">WARN
+                <span id="badge-warn">—</span></span>
+            <span
+                style="font-size:11px; padding:2px 8px; border-radius:10px; background:rgba(255,123,114,0.15); color:#ff7b72; border:1px solid rgba(255,123,114,0.3);">ERR
+                <span id="badge-error">—</span></span>
         </div>
     </div>
 
     <div class="panel-body">
+
         <!-- Toolbar -->
-        <div style="display: flex; gap: 10px; margin-bottom: 18px; flex-wrap: wrap;">
-            <button class="btn btn-primary" id="btn-load-log" disabled>🔄 Load Logs</button>
-            <button class="btn btn-secondary" id="btn-export-log" disabled>⬇ Export</button>
-            <div style="margin-left: auto; display: flex; align-items: center; gap: 8px;">
-                <label style="font-size: 12px; color: var(--text-muted);">Filter:</label>
-                <select id="log-filter" disabled style="
-            background: var(--bg-surface);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-sm);
-            padding: 7px 10px;
-            color: var(--text-secondary);
-            font-size: 13px;
-            font-family: var(--font-sans);
-          ">
-                    <option value="all">All</option>
-                    <option value="info">INFO</option>
-                    <option value="warning">WARNING</option>
-                    <option value="error">ERROR</option>
-                </select>
-            </div>
+        <div style="display:flex; align-items:center; gap:8px; margin-bottom:12px; flex-wrap:wrap;">
+            <button class="btn btn-primary" id="btn-load-log" style="font-size:13px;">↻ Load Log</button>
+            <button class="btn btn-secondary" id="btn-export-log" style="font-size:13px;">⬇ Export Filtered</button>
+
+            <!-- Level filter -->
+            <select id="log-filter" style="
+        background:var(--bg-surface); border:1px solid var(--border);
+        border-radius:var(--radius-sm); padding:7px 10px;
+        color:var(--text-secondary); font-size:13px; font-family:var(--font-sans); outline:none;">
+                <option value="all">All levels</option>
+                <option value="info">INFO</option>
+                <option value="warning">WARNING</option>
+                <option value="error">ERROR</option>
+                <option value="debug">DEBUG</option>
+            </select>
+
+            <!-- Search -->
+            <input type="text" id="log-search" placeholder="🔍 Search (highlights matches)…" style="
+          flex:1; min-width:160px;
+          background:var(--bg-surface); border:1px solid var(--border);
+          border-radius:var(--radius-sm); padding:7px 12px;
+          color:var(--text-primary); font-family:var(--font-mono); font-size:12px; outline:none;
+          transition:border-color var(--transition);" onfocus="this.style.borderColor='var(--accent)'"
+                onblur="this.style.borderColor='var(--border)'" />
+
+            <span id="log-stats" style="font-size:11px; color:var(--text-muted); white-space:nowrap;"></span>
         </div>
 
-        <!-- Log output area -->
+        <!-- Log file path display -->
+        <div style="display:flex; align-items:center; gap:8px; margin-bottom:10px;">
+            <span style="font-size:11px; color:var(--text-muted);">Source:</span>
+            <code id="log-path-display"
+                style="font-family:var(--font-mono); font-size:11px; color:var(--text-secondary);">—</code>
+        </div>
+
+        <!-- Truncation note -->
+        <div id="log-truncation-note" style="font-size:11px; color:var(--yellow); margin-bottom:8px;"></div>
+
+        <!-- Log output -->
         <div id="log-output" style="
         background: #010409;
         border: 1px solid var(--border);
         border-radius: var(--radius-md);
-        padding: 16px;
+        padding: 12px 16px;
         font-family: var(--font-mono);
-        font-size: 12.5px;
-        color: #8b949e;
+        font-size: 12px;
         min-height: 300px;
-        max-height: 420px;
+        max-height: 400px;
         overflow-y: auto;
-        white-space: pre-wrap;
-      ">// Log Viewer — Phase 6 will read neutralinojs.log via Neutralino.filesystem.readFile</div>
+        line-height: 1.6;
+      ">
+            <div style="color:var(--text-muted);">Click "Load Log" to read neutralinojs.log</div>
+        </div>
+
+        <!-- Search hint -->
+        <div style="margin-top:10px; font-size:11px; color:var(--text-muted);">
+            💡 Search <strong>highlights</strong> matching lines — non-matching lines are dimmed, not hidden.
+            Export writes only lines that match the active level filter.
+        </div>
+
     </div>
 </div>
