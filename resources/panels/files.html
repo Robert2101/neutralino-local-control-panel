@@ -1,47 +1,73 @@
 <div>
     <div class="panel-header">
         <span class="panel-icon">📁</span>
-        <div>
+        <div style="flex: 1;">
             <h2>File Explorer</h2>
-            <p>Browse and manage your project folders using the filesystem API</p>
+            <p>Browse and manage your project folders</p>
         </div>
     </div>
 
     <div class="panel-body">
-        <!-- Breadcrumb + actions bar -->
-        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 18px; flex-wrap: wrap;">
-            <button class="btn btn-secondary" id="btn-pick-dir" disabled>📂 Open Folder</button>
-            <div id="breadcrumb" style="
-          flex: 1;
-          min-width: 0;
-          background: var(--bg-surface);
-          border: 1px solid var(--border);
-          border-radius: var(--radius-sm);
-          padding: 8px 12px;
-          font-family: var(--font-mono);
-          font-size: 12px;
-          color: var(--text-muted);
-          white-space: nowrap;
-          overflow: hidden;
-          text-overflow: ellipsis;
-        ">~/</div>
-        </div>
 
-        <!-- Directory listing -->
-        <div id="file-list" style="
-        background: var(--bg-surface);
-        border: 1px solid var(--border);
-        border-radius: var(--radius-md);
-        overflow: hidden;
-        min-height: 200px;
-      ">
-            <div class="empty-state" style="padding: 50px 20px;">
-                <div class="empty-icon">📂</div>
-                <h3>No folder selected</h3>
-                <p>Phase 4 will wire up <code
-                        style="font-family: var(--font-mono); background: var(--bg-elevated); padding: 1px 5px; border-radius: 3px;">Neutralino.filesystem</code>
-                    to browse directories</p>
+        <!-- Toolbar -->
+        <div style="display:flex; align-items:center; gap:8px; margin-bottom:14px; flex-wrap:wrap;">
+            <button class="btn btn-primary" id="btn-pick-dir" style="font-size:13px;">
+                📂 Open Folder
+            </button>
+            <button class="btn btn-secondary" id="btn-go-up" style="font-size:13px;" disabled>
+                ↑ Up
+            </button>
+            <button class="btn btn-secondary" id="btn-new-folder" style="font-size:13px;">
+                ＋ New Folder
+            </button>
+
+            <div
+                style="margin-left:auto; display:flex; align-items:center; gap:6px; font-size:12px; color:var(--text-muted);">
+                <span>Items:</span>
+                <span id="file-count" style="
+          background:var(--bg-elevated); border:1px solid var(--border);
+          border-radius:10px; padding:1px 9px;
+          font-weight:600; color:var(--text-secondary);">—</span>
             </div>
         </div>
+
+        <!-- Breadcrumb -->
+        <div id="breadcrumb" style="
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 14px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      white-space: nowrap;
+      overflow-x: auto;
+    ">~/</div>
+
+        <!-- Listing -->
+        <div id="file-list" style="
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      min-height: 200px;
+    ">
+            <div class="empty-state" style="padding:50px 20px;">
+                <span class="spinner"></span>
+            </div>
+        </div>
+
+        <!-- Safety note -->
+        <div
+            style="margin-top:14px; padding:10px 14px; background:var(--bg-surface); border:1px solid var(--border); border-left:3px solid var(--yellow); border-radius:var(--radius-sm);">
+            <span style="font-size:12px; color:var(--yellow); font-weight:600;">⚠ Safety</span>
+            <span style="font-size:12px; color:var(--text-muted); margin-left:8px;">Protected system paths (/, $HOME,
+                /usr, /etc) cannot be deleted. Double-click folders to navigate.</span>
+        </div>
+
+        <!-- Hidden input to track current path (for debugging) -->
+        <input type="hidden" id="current-path-hidden" value="" />
+
     </div>
 </div>
