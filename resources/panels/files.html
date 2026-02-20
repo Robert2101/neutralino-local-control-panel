@@ -1,0 +1,47 @@
+<div>
+    <div class="panel-header">
+        <span class="panel-icon">📁</span>
+        <div>
+            <h2>File Explorer</h2>
+            <p>Browse and manage your project folders using the filesystem API</p>
+        </div>
+    </div>
+
+    <div class="panel-body">
+        <!-- Breadcrumb + actions bar -->
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 18px; flex-wrap: wrap;">
+            <button class="btn btn-secondary" id="btn-pick-dir" disabled>📂 Open Folder</button>
+            <div id="breadcrumb" style="
+          flex: 1;
+          min-width: 0;
+          background: var(--bg-surface);
+          border: 1px solid var(--border);
+          border-radius: var(--radius-sm);
+          padding: 8px 12px;
+          font-family: var(--font-mono);
+          font-size: 12px;
+          color: var(--text-muted);
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        ">~/</div>
+        </div>
+
+        <!-- Directory listing -->
+        <div id="file-list" style="
+        background: var(--bg-surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        overflow: hidden;
+        min-height: 200px;
+      ">
+            <div class="empty-state" style="padding: 50px 20px;">
+                <div class="empty-icon">📂</div>
+                <h3>No folder selected</h3>
+                <p>Phase 4 will wire up <code
+                        style="font-family: var(--font-mono); background: var(--bg-elevated); padding: 1px 5px; border-radius: 3px;">Neutralino.filesystem</code>
+                    to browse directories</p>
+            </div>
+        </div>
+    </div>
+</div>

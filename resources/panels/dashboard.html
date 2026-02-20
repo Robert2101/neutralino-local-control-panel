@@ -1,0 +1,47 @@
+<div>
+    <div class="panel-header">
+        <span class="panel-icon">🖥️</span>
+        <div>
+            <h2>System Dashboard</h2>
+            <p>Real-time overview of your system resources and hardware info</p>
+        </div>
+    </div>
+
+    <div class="panel-body">
+        <!-- Stat Cards Row -->
+        <div class="stat-grid">
+            <div class="stat-card accent-blue">
+                <div class="stat-label">CPU Usage</div>
+                <div class="stat-value" id="cpu-val">—</div>
+                <div class="stat-sub" id="cpu-sub">Loading…</div>
+            </div>
+
+            <div class="stat-card accent-green">
+                <div class="stat-label">Memory (RAM)</div>
+                <div class="stat-value" id="ram-val">—</div>
+                <div class="stat-sub" id="ram-sub">Loading…</div>
+            </div>
+
+            <div class="stat-card accent-yellow">
+                <div class="stat-label">Disk Usage</div>
+                <div class="stat-value" id="disk-val">—</div>
+                <div class="stat-sub" id="disk-sub">Loading…</div>
+            </div>
+
+            <div class="stat-card accent-purple">
+                <div class="stat-label">Operating System</div>
+                <div class="stat-value" id="os-val">—</div>
+                <div class="stat-sub" id="os-sub">Loading…</div>
+            </div>
+        </div>
+
+        <!-- Placeholder notice -->
+        <div class="empty-state" style="padding: 40px 0;">
+            <div class="empty-icon">🚧</div>
+            <h3>Phase 2 — Coming Soon</h3>
+            <p>Live CPU, RAM, disk, and OS data will be wired up in Phase 2 using <code
+                    style="font-family: var(--font-mono); background: var(--bg-elevated); padding: 1px 5px; border-radius: 3px;">Neutralino.os.execCommand</code>
+            </p>
+        </div>
+    </div>
+</div>

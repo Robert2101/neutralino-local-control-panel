@@ -1,0 +1,51 @@
+<div>
+    <div class="panel-header">
+        <span class="panel-icon">⚡</span>
+        <div>
+            <h2>Process Viewer</h2>
+            <p>View and manage running processes on your system</p>
+        </div>
+    </div>
+
+    <div class="panel-body">
+        <!-- Toolbar -->
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 18px;">
+            <button class="btn btn-primary" id="btn-refresh-procs" disabled>
+                🔄 Refresh
+            </button>
+            <input type="text" id="proc-filter" placeholder="Filter by name…" disabled style="
+          flex: 1; max-width: 260px;
+          background: var(--bg-surface);
+          border: 1px solid var(--border);
+          border-radius: var(--radius-sm);
+          padding: 8px 12px;
+          color: var(--text-primary);
+          font-family: var(--font-sans);
+          font-size: 13px;
+        " />
+        </div>
+
+        <!-- Process table shell -->
+        <div
+            style="background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden;">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>PID</th>
+                        <th>Name</th>
+                        <th>CPU %</th>
+                        <th>Memory</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="proc-tbody">
+                    <tr>
+                        <td colspan="5" style="text-align:center; padding: 40px; color: var(--text-muted);">
+                            🚧 &nbsp;Process data will be loaded in Phase 3
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
