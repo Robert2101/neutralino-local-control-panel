@@ -26,7 +26,7 @@ npm i -g @neutralinojs/neu
 
 # Clone and run
 git clone <your-repo>
-cd neutralino-gsoc-sample
+cd neutralino-local-control-panel
 neu run
 ```
 

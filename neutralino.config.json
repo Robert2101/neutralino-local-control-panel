@@ -41,7 +41,7 @@
     }
   },
   "cli": {
-    "binaryName": "neutralino-gsoc-sample",
+    "binaryName": "neutralino-system-control-panel",
     "resourcesPath": "/resources/",
     "extensionsPath": "/extensions/",
     "clientLibrary": "/resources/js/neutralino.js",
