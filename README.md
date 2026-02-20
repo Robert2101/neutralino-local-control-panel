@@ -4,6 +4,14 @@ A lightweight desktop app built with [Neutralinojs](https://neutralino.js.org) f
 
 ---
 
+<p align="center">
+  <img src="./screenshots/Pic1.png" width="800" title="Control Panel Dashboard">
+</p>
+
+<p align="center">
+  <img src="./screenshots/Pic2.png" width="800" title="Control Panel Dashboard">
+</p>
+
 ## What it does
 
 - **Dashboard** — live CPU, RAM, disk, uptime and OS info, refreshed every 5 seconds
