@@ -1,20 +1,23 @@
 <div>
     <div class="panel-header">
         <span class="panel-icon">⚡</span>
-        <div>
+        <div style="flex: 1;">
             <h2>Process Viewer</h2>
-            <p>View and manage running processes on your system</p>
+            <p>All running processes, sorted by CPU usage</p>
         </div>
+        <span id="last-refreshed" style="font-size: 11px; color: var(--text-muted);"></span>
     </div>
 
     <div class="panel-body">
+
         <!-- Toolbar -->
-        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 18px;">
-            <button class="btn btn-primary" id="btn-refresh-procs" disabled>
-                🔄 Refresh
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 16px; flex-wrap: wrap;">
+            <button class="btn btn-primary" id="btn-refresh-procs" style="font-size:13px;">
+                ↻ Refresh
             </button>
-            <input type="text" id="proc-filter" placeholder="Filter by name…" disabled style="
-          flex: 1; max-width: 260px;
+
+            <input type="text" id="proc-filter" placeholder="Filter by name, PID, or user…" style="
+          flex: 1; max-width: 300px;
           background: var(--bg-surface);
           border: 1px solid var(--border);
           border-radius: var(--radius-sm);
@@ -22,30 +25,59 @@
           color: var(--text-primary);
           font-family: var(--font-sans);
           font-size: 13px;
-        " />
+          transition: border-color var(--transition);
+          outline: none;
+        " onfocus="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor='var(--border)'" />
+
+            <div
+                style="margin-left: auto; display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-muted);">
+                <span>Processes:</span>
+                <span id="proc-count" style="
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1px 9px;
+            font-weight: 600;
+            color: var(--text-secondary);
+          ">—</span>
+            </div>
         </div>
 
-        <!-- Process table shell -->
-        <div
-            style="background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden;">
+        <!-- Table -->
+        <div style="
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    ">
             <table class="data-table">
                 <thead>
                     <tr>
-                        <th>PID</th>
-                        <th>Name</th>
-                        <th>CPU %</th>
-                        <th>Memory</th>
-                        <th>Action</th>
+                        <th style="width:65px;">PID</th>
+                        <th>Command / Name</th>
+                        <th style="width:72px; text-align:right; padding-right:20px;">CPU %</th>
+                        <th style="width:72px; text-align:right; padding-right:20px;">MEM %</th>
+                        <th style="width:80px;">User</th>
+                        <th style="width:80px;">Action</th>
                     </tr>
                 </thead>
                 <tbody id="proc-tbody">
                     <tr>
-                        <td colspan="5" style="text-align:center; padding: 40px; color: var(--text-muted);">
-                            🚧 &nbsp;Process data will be loaded in Phase 3
+                        <td colspan="6" style="text-align:center; padding:40px;">
+                            <span class="spinner"></span>
                         </td>
                     </tr>
                 </tbody>
             </table>
         </div>
+
+        <!-- Safety note -->
+        <div
+            style="margin-top: 14px; padding: 10px 14px; background: var(--bg-surface); border: 1px solid var(--border); border-left: 3px solid var(--red); border-radius: var(--radius-sm);">
+            <span style="font-size: 12px; color: var(--red); font-weight: 600;">⚠ Caution</span>
+            <span style="font-size: 12px; color: var(--text-muted); margin-left: 8px;">Killing system processes may
+                cause instability. Always confirm before terminating.</span>
+        </div>
+
     </div>
 </div>
