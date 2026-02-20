@@ -1,47 +1,106 @@
 <div>
     <div class="panel-header">
         <span class="panel-icon">🖥️</span>
-        <div>
+        <div style="flex: 1;">
             <h2>System Dashboard</h2>
-            <p>Real-time overview of your system resources and hardware info</p>
+            <p>Real-time overview of your system resources</p>
+        </div>
+        <!-- Header actions -->
+        <div style="display: flex; align-items: center; gap: 10px;">
+            <span id="last-updated" style="font-size: 11px; color: var(--text-muted);"></span>
+            <button class="btn btn-secondary" id="btn-refresh" style="font-size: 12px; padding: 6px 12px;">
+                <span id="refresh-btn-text">↻ Refresh</span>
+            </button>
         </div>
     </div>
 
     <div class="panel-body">
-        <!-- Stat Cards Row -->
+
+        <!-- ── Stat Cards ───────────────────────────────────── -->
         <div class="stat-grid">
+
+            <!-- CPU -->
             <div class="stat-card accent-blue">
                 <div class="stat-label">CPU Usage</div>
-                <div class="stat-value" id="cpu-val">—</div>
+                <div class="stat-value" id="cpu-val">
+                    <span class="spinner" style="width:16px;height:16px;border-width:2px;"></span>
+                </div>
+                <div style="margin: 10px 0 6px;">
+                    <div style="height:4px; background:var(--bg-elevated); border-radius:2px; overflow:hidden;">
+                        <div id="cpu-bar"
+                            style="height:100%; width:0%; background:var(--accent); border-radius:2px; transition: width 0.6s ease, background 0.4s;">
+                        </div>
+                    </div>
+                </div>
                 <div class="stat-sub" id="cpu-sub">Loading…</div>
             </div>
 
+            <!-- RAM -->
             <div class="stat-card accent-green">
                 <div class="stat-label">Memory (RAM)</div>
-                <div class="stat-value" id="ram-val">—</div>
+                <div class="stat-value" id="ram-val">
+                    <span class="spinner" style="width:16px;height:16px;border-width:2px;"></span>
+                </div>
+                <div style="margin: 10px 0 6px;">
+                    <div style="height:4px; background:var(--bg-elevated); border-radius:2px; overflow:hidden;">
+                        <div id="ram-bar"
+                            style="height:100%; width:0%; background:var(--green); border-radius:2px; transition: width 0.6s ease, background 0.4s;">
+                        </div>
+                    </div>
+                </div>
                 <div class="stat-sub" id="ram-sub">Loading…</div>
             </div>
 
+            <!-- Disk -->
             <div class="stat-card accent-yellow">
-                <div class="stat-label">Disk Usage</div>
-                <div class="stat-value" id="disk-val">—</div>
+                <div class="stat-label">Disk Usage (/)</div>
+                <div class="stat-value" id="disk-val">
+                    <span class="spinner" style="width:16px;height:16px;border-width:2px;"></span>
+                </div>
+                <div style="margin: 10px 0 6px;">
+                    <div style="height:4px; background:var(--bg-elevated); border-radius:2px; overflow:hidden;">
+                        <div id="disk-bar"
+                            style="height:100%; width:0%; background:var(--yellow); border-radius:2px; transition: width 0.6s ease, background 0.4s;">
+                        </div>
+                    </div>
+                </div>
                 <div class="stat-sub" id="disk-sub">Loading…</div>
             </div>
 
+            <!-- OS -->
             <div class="stat-card accent-purple">
                 <div class="stat-label">Operating System</div>
-                <div class="stat-value" id="os-val">—</div>
-                <div class="stat-sub" id="os-sub">Loading…</div>
+                <div class="stat-value" id="os-val" style="font-size:16px; margin-top:6px;">
+                    <span class="spinner" style="width:16px;height:16px;border-width:2px;"></span>
+                </div>
+                <div class="stat-sub" id="os-sub" style="margin-top:14px;">Loading…</div>
+            </div>
+
+        </div><!-- /stat-grid -->
+
+        <!-- ── Uptime Banner ─────────────────────────────────── -->
+        <div style="
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+    ">
+            <span style="font-size: 22px;">⏱</span>
+            <div>
+                <div
+                    style="font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 3px;">
+                    System Uptime</div>
+                <div id="uptime-val"
+                    style="font-family: var(--font-mono); font-size: 14px; color: var(--text-primary);">Loading…</div>
+            </div>
+            <div style="margin-left: auto; font-size: 11px; color: var(--text-muted); text-align: right;">
+                Auto-refresh every 5s
             </div>
         </div>
 
-        <!-- Placeholder notice -->
-        <div class="empty-state" style="padding: 40px 0;">
-            <div class="empty-icon">🚧</div>
-            <h3>Phase 2 — Coming Soon</h3>
-            <p>Live CPU, RAM, disk, and OS data will be wired up in Phase 2 using <code
-                    style="font-family: var(--font-mono); background: var(--bg-elevated); padding: 1px 5px; border-radius: 3px;">Neutralino.os.execCommand</code>
-            </p>
-        </div>
-    </div>
+    </div><!-- /panel-body -->
 </div>

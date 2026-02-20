@@ -1,12 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Local System Control Panel</title>
-  <meta name="description" content="A lightweight desktop dashboard for developers to monitor system resources and manage their local environment." />
+  <meta name="description"
+    content="A lightweight desktop dashboard for developers to monitor system resources and manage their local environment." />
   <link rel="stylesheet" href="styles.css" />
 </head>
+
 <body>
   <div id="app">
 
@@ -89,7 +92,10 @@
   <script src="js/neutralino.js"></script>
   <!-- App router and logic -->
   <script src="js/app.js"></script>
+  <!-- Panel modules (loaded before main.js so router can call their init()) -->
+  <script src="js/dashboard.js"></script>
   <!-- Neutralino init -->
   <script src="js/main.js"></script>
 </body>
+
 </html>
